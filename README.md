@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Food Delivery Project
 
 Node.js, Express, MySQL, HTML, CSS, and browser JavaScript based food delivery app.
@@ -80,3 +81,6 @@ npm run db:setup
 npm run dev
 npm start
 ```
+=======
+# Food-delivery
+>>>>>>> d913b140ccf5fb4b6c9a169969317776a41be120

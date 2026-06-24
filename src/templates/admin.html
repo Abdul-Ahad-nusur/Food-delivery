@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Foodie Delight</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            background: #f6f8fb;
+            color: #18212f;
+        }
+
+        .admin-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .admin-auth-shell {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 56px 20px 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+            padding: 30px;
+        }
+
+        .auth-card h1 {
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .auth-card p {
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .auth-card h2 {
+            margin-bottom: 16px;
+            color: #0f172a;
+            font-size: 1.15rem;
+        }
+
+        .auth-status {
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-hero {
+            background: #0f172a;
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+        }
+
+        .admin-hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+        }
+
+        .panel h2 {
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font: inherit;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        .field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .section-title {
+            margin: 28px 0 14px;
+            color: #0f172a;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: #1e3c72;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .admin-btn:hover {
+            background: #2a5298;
+            transform: translateY(-1px);
+        }
+
+        .admin-btn.secondary {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .admin-btn.danger {
+            background: #dc2626;
+        }
+
+        .admin-btn.danger:hover {
+            background: #b91c1c;
+        }
+
+        .table-action-btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        .status {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .food-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .food-table th,
+        .food-table td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        .food-table th {
+            color: #0f172a;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .food-table th:last-child,
+        .food-table td:last-child {
+            width: 1%;
+            white-space: nowrap;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .pill-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .pill-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .compact-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .compact-row input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        body.admin-logged-in > header {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            min-height: 100vh;
+            background: #f3f6fb;
+        }
+
+        .admin-shell {
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: #0b1220;
+            color: #f8fafc;
+            padding: 24px 18px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .sidebar-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #2563eb;
+            font-weight: 800;
+        }
+
+        .sidebar-brand h1 {
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        .sidebar-brand span {
+            color: #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            display: grid;
+            gap: 6px;
+            margin: 22px 0;
+        }
+
+        .sidebar-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(37, 99, 235, 0.16);
+            color: #ffffff;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        .sidebar-note {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(148, 163, 184, 0.10);
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .admin-workspace {
+            min-width: 0;
+            padding: 24px 28px 48px;
+        }
+
+        .admin-workspace-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .admin-workspace-top h1 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+
+        .admin-workspace-top p {
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .dashboard-date {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #334155;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .admin-hero {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .admin-hero h1 {
+            display: none;
+        }
+
+        .admin-hero p {
+            max-width: 820px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .metric-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            padding: 14px;
+        }
+
+        .metric-card span {
+            display: block;
+            color: #64748b;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .metric-card strong {
+            display: block;
+            margin-top: 6px;
+            color: #0f172a;
+            font-size: 1.15rem;
+        }
+
+        .admin-grid {
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .panel {
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .panel h2,
+        .section-title {
+            font-size: 1rem;
+            letter-spacing: 0;
+        }
+
+        .field input,
+        .field select,
+        .field textarea,
+        .compact-row input {
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 0.95rem;
+        }
+
+        .table-wrap {
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .food-table {
+            min-width: 980px;
+            table-layout: fixed;
+            font-size: 0.94rem;
+        }
+
+        .food-table th,
+        .food-table td {
+            padding: 13px 14px;
+            line-height: 1.35;
+            vertical-align: middle;
+        }
+
+        .food-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .food-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .food-table th:first-child,
+        .food-table td:first-child {
+            width: 90px;
+        }
+
+        .food-table th:nth-child(2),
+        .food-table td:nth-child(2) {
+            width: 22%;
+        }
+
+        .food-table th:last-child,
+        .food-table td:last-child {
+            width: 110px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-dashboard.active {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                position: static;
+                height: auto;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .admin-workspace {
+                padding: 18px 14px 36px;
+            }
+
+            .admin-workspace-top,
+            .dashboard-metrics {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-shell,
+            .admin-auth-shell {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .food-table {
+                min-width: 680px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .admin-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .compact-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .compact-row input {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .food-table {
+                min-width: 620px;
+            }
+        }
+
+        :root {
+            --market-ink: #182a2c;
+            --market-teal: #0f766e;
+            --market-mint: #ccfbf1;
+            --market-gold: #d99a2b;
+            --market-line: #d9e5e2;
+            --market-bg: #f5f7f2;
+        }
+
+        body {
+            background: var(--market-bg);
+            color: var(--market-ink);
+        }
+
+        .auth-card,
+        .panel,
+        .admin-hero,
+        .dashboard-date,
+        .table-wrap {
+            border-color: var(--market-line);
+            box-shadow: 0 14px 34px rgba(24, 42, 44, 0.08);
+        }
+
+        .admin-dashboard.active {
+            background: var(--market-bg);
+        }
+
+        .admin-sidebar {
+            background: #172426;
+        }
+
+        .sidebar-mark,
+        .admin-btn {
+            background: var(--market-teal);
+        }
+
+        .admin-btn:hover {
+            background: #115e59;
+        }
+
+        .admin-btn.secondary {
+            background: #e6eee9;
+            color: var(--market-ink);
+        }
+
+        .admin-btn.danger {
+            background: #b42318;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(217, 154, 43, 0.18);
+            color: #ffffff;
+        }
+
+        .pill {
+            background: var(--market-mint);
+            color: #0f4f49;
+        }
+
+        .pill-warning {
+            background: #fff1cc;
+            color: #7c4a03;
+        }
+
+        .pill-danger {
+            background: #ffe4df;
+            color: #9f1b12;
+        }
+
+        .metric-card {
+            background: #fbfcf8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://placehold.co/80x80/1e3c72/ffffff?text=FD" alt="Foodie Delight Logo">
+                <h1>Foodie Delight</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/menu">Menu</a></li>
+                    <li><a href="/delivery">Delivery Man</a></li>
+                    <li><a href="/admin" class="active">Admin</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="admin-auth-shell" id="adminAuthShell">
+        <div class="auth-card">
+            <h1>Admin Access</h1>
+            <p>Sign in with an existing admin account to manage operations.</p>
+
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" autocomplete="on">
+                <div class="field">
+                    <label for="loginAdminId">Admin ID</label>
+                    <input id="loginAdminId" name="adminId" type="number" min="1" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="loginAdminPassword">Password</label>
+                    <input id="loginAdminPassword" name="adminPassword" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="admin-btn" type="submit">Login</button>
+                <div class="auth-status" id="adminLoginStatus" aria-live="polite"></div>
+            </form>
+        </div>
+    </section>
+
+    <main class="admin-shell admin-dashboard" id="adminDashboard">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-mark">FD</div>
+                <div>
+                    <h1>Foodie Delight</h1>
+                    <span>Admin Console</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+                <a href="#menuItemForm" class="active">Menu Items</a>
+                <a href="#categoryForm">Categories</a>
+                <a href="#fraudScanForm">Fraud Review</a>
+                <a href="#customerTableBody">Customers</a>
+                <a href="#assignDeliveryForm">Orders</a>
+                <a href="#deliveryPartnerForm">Delivery</a>
+                <a href="#paymentSummaryBody">Payments</a>
+                <a href="#contactRequestsTableBody">Contacts</a>
+                <a href="/delivery">Delivery Man</a>
+                <a href="/">Storefront</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-note">Operations dashboard optimized for desktop order, customer, and delivery workflows.</div>
+                <button id="adminLogoutBtn" class="admin-btn secondary" style="display:none;">Logout</button>
+            </div>
+        </aside>
+        <section class="admin-workspace">
+            <header class="admin-workspace-top">
+                <div>
+                    <h1>Operations Dashboard</h1>
+                    <p>Manage catalog, orders, customers, delivery partners, payments, and fraud signals.</p>
+                </div>
+                <div class="dashboard-date">Admin workspace</div>
+            </header>
+        <section class="admin-hero">
+            <h1>Admin Dashboard</h1>
+            <p>Manage menu items, categories, orders, delivery partners, fraud flags, customers, and payment summary for Foodie Delight.</p>
+            <div class="dashboard-metrics" aria-label="Dashboard areas">
+                <div class="metric-card"><span>Catalog</span><strong>Menu + Categories</strong></div>
+                <div class="metric-card"><span>Orders</span><strong>Delivery Flow</strong></div>
+                <div class="metric-card"><span>Risk</span><strong>Fraud Review</strong></div>
+                <div class="metric-card"><span>Finance</span><strong>Payments</strong></div>
+            </div>
+        </section>
+
+        <section class="admin-grid">
+            <div class="panel">
+                <h2>Add Menu Item</h2>
+                <form id="menuItemForm">
+                    <div class="field">
+                        <label for="itemCode">Item Code</label>
+                        <input id="itemCode" name="itemCode" type="number" min="1" placeholder="1001" required>
+                    </div>
+                    <div class="field">
+                        <label for="itemName">Item Name</label>
+                        <input id="itemName" name="itemName" type="text" placeholder="e.g. Spicy Chicken Burger" required>
+                    </div>
+                    <div class="field">
+                        <label for="price">Price</label>
+                        <input id="price" name="price" type="number" min="0" step="1" placeholder="250" required>
+                    </div>
+                    <div class="field">
+                        <label for="categoryId">Category</label>
+                        <select id="categoryId" name="categoryId" required>
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="imageUrl">Image URL</label>
+                        <input id="imageUrl" name="imageUrl" type="url" placeholder="https://example.com/food.jpg">
+                    </div>
+                    <div class="admin-actions">
+                        <button class="admin-btn" type="submit">Add Item</button>
+                        <button class="admin-btn secondary" type="reset">Clear</button>
+                    </div>
+                    <div class="status" id="formStatus">Fill the form and click Add Item.</div>
+                </form>
+
+                <h2 class="section-title">Add Category</h2>
+                <form id="categoryForm">
+                    <div class="field">
+                        <label for="categoryId">Category ID</label>
+                        <input id="categoryIdInput" name="categoryId" type="number" min="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="categoryName">Category Name</label>
+                        <input id="categoryName" name="categoryName" type="text" required>
+                    </div>
+                    <button class="admin-btn" type="submit">Add Category</button>
+                    <div class="status" id="categoryFormStatus">Fill the form and click Add Category.</div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Current Menu Items</h2>
+                <div class="table-wrap">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuTableBody">
+                            <tr>
+                                <td colspan="6">Loading items...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Fraud Detection Review</h2>
+                <form id="fraudScanForm" class="compact-row">
+                    <input id="fraudCustomerId" name="customerId" type="number" min="1" placeholder="Customer ID (e.g. 101)" required>
+                    <button class="admin-btn" type="submit">Run Fraud Scan</button>
+                    <button class="admin-btn secondary" type="button" id="refreshFraudFlags">Refresh Flags</button>
+                </form>
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Flag ID</th>
+                                <th>Customer</th>
+                                <th>Account Status</th>
+                                <th>Reason</th>
+                                <th>Last Order</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fraudTableBody">
+                            <tr>
+                                <td colspan="6">Loading fraud flags...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Customer Management</h2>
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Orders</th>
+                                <th>Cancelled</th>
+                                <th>Spent</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                            <tr>
+                                <td colspan="7">Loading customers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Order & Delivery Management</h2>
+                <form id="assignDeliveryForm" class="compact-row">
+                    <input id="assignOrderId" name="orderId" type="number" min="1" placeholder="Order ID" required>
+                    <input id="assignPartnerId" name="partnerId" type="number" min="1" placeholder="Partner ID" required>
+                    <button class="admin-btn" type="submit">Assign Delivery Partner</button>
+                    <button class="admin-btn secondary" type="button" id="refreshAdminData">Refresh Data</button>
+                </form>
+
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Order Status</th>
+                                <th>Delivery</th>
+                                <th>Partner</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTableBody">
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Delivery Partners</h2>
+                <form id="deliveryPartnerForm" class="compact-row">
+                    <input id="deliveryPartnerId" name="partnerId" type="number" min="1" placeholder="Partner ID" required>
+                    <input id="deliveryPartnerName" name="partnerName" type="text" placeholder="Partner Name" required>
+                    <input id="deliveryPartnerPhone" name="phoneNo" type="text" placeholder="Phone Number" required>
+                    <button class="admin-btn" type="submit">Add Partner</button>
+                </form>
+
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Partner ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deliveryPartnersTableBody">
+                            <tr>
+                                <td colspan="4">Loading delivery partners...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Payment Summary</h2>
+                <p class="status">Revenue is counted only after delivery is marked complete.</p>
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Payment Mode</th>
+                                <th>Total Transactions</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentSummaryBody">
+                            <tr>
+                                <td colspan="3">Loading payment summary...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">Contact Request Management</h2>
+                <p class="status" id="contactRequestStatus">Latest contact requests appear first.</p>
+                <div class="table-wrap" style="margin-top: 12px;">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Created At</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactRequestsTableBody">
+                            <tr>
+                                <td colspan="6">Loading contact requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>Developer by Nusur</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "food-delivery",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "db:setup": "node scripts/setup-db.js",
+    "test": "node --check index.js && node --check src/handler/addMenuItemHandler.js && node --check src/handler/adminHandler.js && node --check src/styles/script.js && node --check src/styles/admin.js && node --check src/styles/delivery.js && node --check src/styles/addMenuItem.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.22.0",
+    "nodemon": "^3.1.14",
+    "bcryptjs": "^2.4.3"
+  }
+}

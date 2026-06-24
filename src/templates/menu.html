@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - Foodie Delight</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .menu-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .account-panel {
+            position: sticky;
+            top: 110px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .account-panel h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.15rem;
+            color: #0f172a;
+        }
+
+        .account-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #075985;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .account-row {
+            margin-bottom: 10px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .account-row strong {
+            display: block;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            color: #fff;
+            padding: 10px 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .account-empty {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 960px) {
+            .menu-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .account-panel {
+                position: static;
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://placehold.co/80x80/1e3c72/ffffff?text=FD" alt="Foodie Delight Logo">
+                <h1>Foodie Delight</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/menu" class="active">Menu</a></li>
+                    <li><a href="/delivery">Delivery Man</a></li>
+                    <li><a href="/admin">Admin</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="#" id="cartLink">Cart <span class="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section class="menu-page">
+        <div class="container">
+            <div class="menu-layout">
+                <div>
+                    <div class="menu-header">
+                        <h1>Our Delicious Menu</h1>
+                        <p>First choose a category, then browse all foods grouped under it.</p>
+                    </div>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="all">All Items</button>
+                        <button class="filter-btn" data-category="pizza">Pizza</button>
+                        <button class="filter-btn" data-category="burger">Burgers</button>
+                        <button class="filter-btn" data-category="sandwich">Sandwiches</button>
+                        <button class="filter-btn" data-category="drinks">Drinks</button>
+                        <button class="filter-btn" data-category="dessert">Dessert</button>
+                        <button class="filter-btn" data-category="other">Other</button>
+                    </div>
+                    
+                    <div class="food-grid" id="menuFoods">
+                        <!-- Menu items will be loaded here by JavaScript -->
+                    </div>
+                </div>
+
+                <aside class="account-panel" id="accountPanel">
+                    <h2>Your Account</h2>
+                    <div id="accountPanelBody"></div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <span class="close-btn" id="closeCart">&times;</span>
+            </div>
+            <div class="cart-body">
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                    <p class="empty-cart-message">Your cart is empty</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <h3>Total: $<span id="cartTotal">0.00</span></h3>
+                    </div>
+                    <button class="btn-primary checkout-btn" id="checkoutBtn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Foodie Delight</h3>
+                    <p>Delivering delicious food with love since 2025</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/menu">Menu</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Road, Razur Bazar, Netrokona</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@foodiedelight.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Developer by Nusur</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>

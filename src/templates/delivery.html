@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Man - Foodie Delight</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .delivery-page {
+            min-height: calc(100vh - 72px);
+            padding: 42px 0 72px;
+            background: #f5f7f2;
+        }
+
+        .delivery-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .delivery-hero h1 {
+            color: #182a2c;
+            font-size: 2.1rem;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .delivery-hero p {
+            color: #5f6f6b;
+        }
+
+        .delivery-panel {
+            background: #ffffff;
+            border: 1px solid #d9e5e2;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 14px 34px rgba(24, 42, 44, 0.08);
+            margin-bottom: 22px;
+            min-width: 0;
+        }
+
+        .delivery-form {
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .delivery-form label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #182a2c;
+        }
+
+        .delivery-form input {
+            min-width: 240px;
+            padding: 12px 14px;
+            border: 1px solid #c9d8d4;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .delivery-btn {
+            border: none;
+            border-radius: 8px;
+            background: #0f766e;
+            color: #fff;
+            padding: 12px 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .delivery-btn.secondary {
+            background: #e6eee9;
+            color: #182a2c;
+        }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .delivery-card {
+            background: #ffffff;
+            border: 1px solid #d9e5e2;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 24px rgba(24, 42, 44, 0.06);
+            min-width: 0;
+        }
+
+        .delivery-card h2 {
+            font-size: 1.15rem;
+            color: #182a2c;
+            margin-bottom: 8px;
+        }
+
+        .delivery-meta {
+            color: #5f6f6b;
+            margin-bottom: 10px;
+        }
+
+        .delivery-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #ccfbf1;
+            color: #0f4f49;
+            font-weight: 800;
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+        }
+
+        .delivery-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .delivery-table-wrap {
+            overflow-x: auto;
+            width: 100%;
+            max-width: 100%;
+            border: 1px solid #d9e5e2;
+            border-radius: 10px;
+        }
+
+        .delivery-table {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+
+        .delivery-table th,
+        .delivery-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #d9e5e2;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .delivery-table th {
+            background: #f5f7f2;
+            color: #48605b;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .delivery-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .delivery-table th:last-child,
+        .delivery-table td:last-child {
+            width: 1%;
+            white-space: nowrap;
+        }
+
+        .delivery-section-title {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .delivery-section-title h2 {
+            color: #182a2c;
+            font-size: 1.15rem;
+        }
+
+        .delivery-empty {
+            color: #5f6f6b;
+            padding: 18px;
+        }
+
+        @media (max-width: 640px) {
+            .delivery-page {
+                padding: 28px 0 56px;
+            }
+
+            .delivery-hero {
+                display: block;
+            }
+
+            .delivery-panel {
+                padding: 16px;
+            }
+
+            .delivery-form {
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+            }
+
+            .delivery-form input,
+            .delivery-btn {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://placehold.co/80x80/0f766e/ffffff?text=FD" alt="Foodie Delight Logo">
+                <h1>Foodie Delight</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/menu">Menu</a></li>
+                    <li><a href="/delivery" class="active">Delivery Man</a></li>
+                    <li><a href="/admin">Admin</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="delivery-page">
+        <div class="container">
+            <section class="delivery-hero">
+                <div>
+                    <h1>Delivery Workspace</h1>
+                    <p>View accepted orders, pick one for delivery, and confirm completed deliveries.</p>
+                </div>
+            </section>
+
+            <section class="delivery-panel">
+                <form id="deliveryPartnerForm" class="delivery-form">
+                    <div>
+                        <label for="partnerId">Delivery Partner ID</label>
+                        <input id="partnerId" name="partnerId" type="number" min="1" placeholder="Enter your partner ID" required>
+                    </div>
+                    <button class="delivery-btn" type="submit">Load Orders</button>
+                    <button class="delivery-btn secondary" id="refreshDeliveryOrders" type="button">Refresh</button>
+                </form>
+                <div class="status" id="deliveryStatus">Enter your partner ID to see assigned orders.</div>
+            </section>
+
+            <section class="delivery-grid">
+                <article class="delivery-card">
+                    <div class="delivery-section-title">
+                        <h2>Available Orders</h2>
+                        <span class="delivery-status" id="availableOrderCount">0 orders</span>
+                    </div>
+                    <div class="delivery-table-wrap">
+                        <table class="delivery-table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Items</th>
+                                    <th>Delivery Location</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="availableOrdersTableBody">
+                                <tr><td colspan="7" class="delivery-empty">Enter your partner ID to load available orders.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="delivery-card">
+                    <div class="delivery-section-title">
+                        <h2>My Assigned Orders</h2>
+                        <span class="delivery-status" id="assignedOrderCount">0 orders</span>
+                    </div>
+                    <div class="delivery-table-wrap">
+                        <table class="delivery-table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Phone</th>
+                                    <th>Items</th>
+                                    <th>Delivery Location</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assignedOrdersTableBody">
+                                <tr><td colspan="7" class="delivery-empty">Assigned orders will appear here after pickup.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>Developer by Nusur</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/delivery.js"></script>
+</body>
+</html>
